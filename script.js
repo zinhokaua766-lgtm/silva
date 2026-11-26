@@ -1,0 +1,7 @@
+const form=document.querySelector('#form');const steps=[...document.querySelectorAll('.step')];let current=0;
+for(const uf of 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')){document.querySelector('#estado').add(new Option(uf,uf));}
+document.querySelector('#ano').max=new Date().getFullYear()+1;
+function valid(i){for(const field of steps[i].querySelectorAll('input,select')){if(!field.reportValidity())return false;}return true;}
+function show(i){current=i;steps.forEach((s,n)=>s.hidden=n!==i);document.querySelector('#progress').value=i+1;document.querySelector('#stepText').textContent=`Etapa ${i+1} de 3`;if(i===2){const review=document.querySelector('#review');review.replaceChildren();for(const [key,value] of new FormData(form)){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=value;review.append(dt,dd);}}window.scrollTo(0,0);}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(valid(current))show(current+1);}));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(current-1)));
+form.addEventListener('submit',e=>{e.preventDefault();if(current!==2||!valid(current))return;form.reset();document.querySelector('#review').replaceChildren();form.hidden=true;document.querySelector('#success').hidden=false;});document.querySelector('#restart').addEventListener('click',()=>{form.hidden=false;document.querySelector('#success').hidden=true;show(0);});show(0);
